@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Mach handles Gmail data, Google OAuth credentials, and push notifications.">
+  <title>Privacy Policy — Mach</title>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="frame">
+  <header><a class="wordmark" href="../">Mach</a></header>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p>Mach is a private iOS Gmail client for its developer’s personal use. This policy describes how the app, its notification relay, and this website handle data.</p>
+
+    <section>
+      <h2>Gmail access</h2>
+      <p>Mach uses Google OAuth to request the Gmail modify scope (<code>gmail.modify</code>). The app calls the Gmail API directly to identify the connected account, read and search mail and attachments, send mail, manage drafts, and update labels and message status. Opening an HTML email can load remote resources from the sender or other hosts referenced in the message.</p>
+      <p>The app stores account details, cached mailbox summaries, snooze settings, and suggestions learned from sent-mail recipients on the device. It may keep temporary copies of opened attachments on the device.</p>
+    </section>
+
+    <section>
+      <h2>Google sign-in and tokens</h2>
+      <p>Sign-in takes place on Google’s sign-in page. Mach uses OAuth with PKCE and never receives the Google account password. On the device, Mach stores refresh tokens in the iOS Keychain and keeps access tokens in memory. When the push relay is configured and the device registers, Mach sends the account email address, refresh token, and Apple push device token to the relay.</p>
+    </section>
+
+    <section>
+      <h2>Push notifications and snoozes</h2>
+      <p>Google Cloud Pub/Sub delivers Gmail change notices containing the account email address and mailbox history ID to the Cloudflare Worker relay. The relay uses Gmail to renew watches, find new inbox messages, calculate unread counts, and restore snoozed threads when due.</p>
+      <p>The relay keeps account addresses, AES-GCM-encrypted OAuth refresh and access tokens, mailbox history and watch state, device registrations, and pending snooze records in Cloudflare D1. A snooze record contains the account address, thread and label IDs, and the wake time. The relay processes Gmail metadata and snippets to build alerts. It does not keep a mailbox archive or store message bodies or attachments in its database.</p>
+      <p>Apple Push Notification service receives the device token and notification payload. A payload can include the sender name, subject, message preview, account address, Gmail thread and message identifiers, and unread badge count. iOS controls whether alerts and previews appear on the device.</p>
+    </section>
+
+    <section>
+      <h2>Retention and removal</h2>
+      <p>Signing out removes saved account details and the OAuth token from the app. It also attempts to revoke the token with Google and unregister the device from the relay. When the last device for an account is unregistered, the relay attempts to stop the Gmail watch and deletes the account’s relay credentials, watch state, and pending snoozes. Contact suggestions previously learned from sent mail may remain on the device after sign-out.</p>
+      <p>You can also revoke Gmail access from your <a href="https://myaccount.google.com/connections">Google Account connections</a> and control notification display in iOS Settings.</p>
+    </section>
+
+    <section>
+      <h2>Google user data</h2>
+      <p>Mach uses Google user data to provide the mail, notification, and snooze features described above. Mach does not sell Google user data or use it for advertising. Mach’s use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+    </section>
+
+    <section>
+      <h2>This website</h2>
+      <p>This site contains public information about Mach. Its pages have no sign-in, forms, analytics, tracking scripts, or cookies set by Mach. The hosting provider processes requests to serve the pages.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>For privacy questions, use the support contact shown on Mach’s Google OAuth consent screen.</p>
+    </section>
+  </main>
+  <footer>
+    <nav aria-label="Legal">
+      <a href="./" aria-current="page">Privacy Policy</a>
+      <a href="../terms/">Terms of Service</a>
+    </nav>
+  </footer>
+</body>
+</html>
